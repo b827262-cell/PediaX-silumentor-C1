@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "司律備考｜AI 司律考試教練",
-  description: "以公司教材為依據，主動帶你準備律師與司法官考試。",
+  title: "PediaX · SiluMentor 智匯國考平台 ⚡ Gemini 3.7 Flash",
+  description:
+    "整合法律國考（司法官／律師）與中級會計學之次世代 AI 深度陪練與真題解析平台，搭載 Gemini 3.7 Flash 思考推導與多模態辨識引擎。",
   other: {
     "codex-preview": "development",
   },
@@ -36,9 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-Hant">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>

@@ -1,7 +1,8 @@
 {
-  "name": "silu-mentor",
-  "version": "0.1.0",
+  "name": "pediax-silumentor",
+  "version": "1.0.0",
   "private": true,
+  "description": "整合法律國考與中級會計學之次世代 AI 深度陪練與真題解析平台，搭載 Gemini 3.7 Flash Hybrid Reasoning 思考推導引擎。",
   "engines": {
     "node": ">=22.13.0"
   },
@@ -43,5 +44,5 @@
     "wrangler": "^4.118.0"
   },
   "type": "module",
-  "displayName": "司律備考"
+  "displayName": "PediaX-SiluMentor (智匯司律與會計國考平台)"
 }

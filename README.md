@@ -1,334 +1,322 @@
-# 司律備考 (silu-mentor)
+# PediaX · SiluMentor (智匯司律與會計國考平台)
 
-> **專為台灣司法官、律師國家考試（一試選擇題、二試申論題）打造的全方位 AI 智慧備考與全端學習平台**
+> **專為台灣司法官、律師國家考試與中級會計學考生打造的次世代 AI 深度備考與智慧知識庫系統**
+> **全新搭載 Google Gemini 3.7 Flash 混合推理引擎 (Hybrid Reasoning) · 多模態視覺 OCR · 思考推導鏈 (Chain-of-Thought)**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
-[![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers%20%7C%20D1%20%7C%20R2-orange?style=flat-square&logo=cloudflare)](https://developers.cloudflare.com/)
+[![Gemini 3.7 Flash](https://img.shields.io/badge/AI-Gemini%203.7%20Flash-4285F4?style=flat-square&logo=google)](https://deepmind.google/technologies/gemini/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers%20%7C%20D1%20%7C%20R2-F38020?style=flat-square&logo=cloudflare)](https://developers.cloudflare.com/)
 [![Drizzle ORM](https://img.shields.io/badge/Drizzle-ORM-C5F74F?style=flat-square&logo=drizzle)](https://orm.drizzle.team/)
-[![OpenAI](https://img.shields.io/badge/AI-OpenAI%20GPT-412991?style=flat-square&logo=openai)](https://openai.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS%20v4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-CSS%20v4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 
 ---
 
 ## 📖 專案簡介 (Project Overview)
 
-**司律備考 (silu-mentor)** 是一套現代化、輕量高效的全端法學備考輔助系統，專為準備台灣司法官特考及律師高考的考生所設計。
+**PediaX · SiluMentor (智匯司律與會計國考平台)** 整合了 **iBrainPediaX** 的跨學科教材錨定、申論層次審查、多模態考題 OCR 與 **silu-mentor** 的全方位司律備考架構、司法院判決背景同步、真題教練、有聲字幕解題及讀書計畫管理。
 
-系統整合了先進的 **AI 大語言模型（OpenAI GPT）**、**向量語意檢索（RAG）**、**全國法規與裁判書資料庫**、**歷屆真題題庫與申論題批改系統**，並提供**語音有聲解題**與**個人化讀書計畫追蹤**，為考生提供全天候的專屬法學教練。
-
----
-
-## 🌟 核心特色與功能 (Core Features)
-
-### 1. 🤖 AI 智慧法學導師 (AI Legal Mentor)
-- **多輪法學對話**：隨時提問法學概念、爭點探討、法條競合與學說實務爭議。
-- **教材精準引用 (RAG / File Search)**：基於考生或管理員上傳之參考書、講義，精準標註法條與教材出處。
-- **智能圖片辨識與裁切**：支援上傳筆記、講義或題目照片，內建旋轉、四角微調透視與對比度增強，快速發問。
-- **透明用量與成本追蹤**：即時計算每次 AI 回覆所消耗的 Token 數量（輸入、快取、輸出、檢索調用）與估算成本。
-- **回覆滿意度反饋**：支援針對 AI 回答標記實用度（讚/踩），持續優化輔導品質。
-
-### 2. 📅 讀書計畫與學習診斷 (Study Plan & Diagnostic)
-- **智慧排程與任務清單**：自訂目標考科與每日學習時數，系統自動拆解每日學習任務。
-- **今日與昨日進度追蹤**：首頁直觀顯示今日完成度、待辦事項，以及昨日學習總結與接續建議。
-- **AI 學習成效分析**：根據學生的作答正確率、做題紀錄與反思弱點，透過 AI 產出「強項分析」、「盲點診斷」、「下一步行動建議」與「精準教材推薦」。
-- **數位筆記與截圖系統**：可隨時儲存筆記、設定標籤與分類，並支援關聯影音課程時間戳記截圖。
-
-### 3. 📝 真題練習與實戰中心 (Practice Lab)
-- **一試選擇題測驗**：收錄歷屆司律一試真題，支援即時作答、正誤判斷與詳細解析。
-- **考後 AI 真題教練 (Practice Coach)**：答錯時自動啟動一對一深入輔導，診斷法學觀念斷層並提供補強路徑。
-- **二試申論題 AI 批改 (Essay AI Grading)**：
-  - 多維度 Rubric 評分標準（爭點辨識度、法條適用、學說與實務見解涵攝、論述結構與邏輯）。
-  - 提供評分等級（優/良/尚可/待加強）、精確扣分原因與範文重寫建議。
-
-### 4. ⚖️ 法律研究與檢索中心 (Legal & Judicial Research)
-- **全國法規資料庫檢索**：支援匯入全國法規資料庫全量 XML 壓縮包，提供法規與條文的快速階層式檢索。
-- **司法院裁判書檢索與自動同步**：
-  - 串接司法院開放資料 API，支援裁判字號、法院、案由與內文關鍵字檢索。
-  - 內建 Cloudflare 定時排程（Cron Triggers），在開放時段自動背景批次同步最新裁判書。
-- **憲法法庭判決與解釋**：支援大法官解釋與憲法法庭判決結構化解析。
-- **法律百科 / 辭典速查**：首頁與檢索頁面提供隨機法學詞條卡片與關鍵字即時查詢。
-- **七大法科核心考點速查**：涵蓋刑法、刑事訴訟法、民法、民事訴訟法、憲法、行政法、商事法之高頻必考爭點與解題心法。
-
-### 5. 🎧 多媒體與影音學習 (Multimedia & Audio)
-- **有聲解題播放器 (Listening Player)**：
-  - 歷屆真題與重要爭點語音講解，支援章節跳轉、多段音訊連續播放。
-  - 即時 SRT 字幕同步滾動顯示與關鍵字高亮。
-- **YouTube 課程與清單整合**：
-  - 支援將 YouTube 試聽課程與播放清單收錄至「我的課程」。
-  - 內建倍速播放（0.75x ~ 2.0x）、章節跳轉與隨堂筆記功能。
-- **法學雜誌與期刊導讀**：解析匯入法學雜誌文章，自動萃取文章摘要、核心考點與適用考科。
-- **專注背景音樂 (Focus Music)**：內建專注背景白噪音與 Lofi 音樂快速播放。
-
-### 6. 🛠️ 全功能管理後台 (Admin Panel - `/admin`)
-- **文件與向量庫管理**：上傳 PDF/講義文件至 Cloudflare R2，自動註冊並同步至 OpenAI 向量檢索索引庫。
-- **真題來源管理**：考選部歷屆試題自動爬取、解析與題庫入庫。
-- **法規庫管理**：支援上傳全國法規壓縮檔 (`.zip`)，批次解壓縮並入庫。
-- **影音與有聲資源管理**：上傳音訊檔案、編寫講解腳本、字幕時間軸對齊。
-- **系統用量監控**：即時掌握所有 OpenAI API 請求紀錄、Token 消耗與累積費用。
+專案全面採用 **Google Gemini 3.7 Flash** 深度思考推導模型，具備毫秒級極速解答與深層思維鏈 (Thinking Chain) 雙模式，結合 Cloudflare Workers 全球邊緣運算、Cloudflare D1 分散式 SQLite 與 Cloudflare R2 物件儲存，為考生打造零延遲、高精度、高可用性的專屬全天候 AI 考典教練。
 
 ---
 
-## 🏗️ 系統架構與技術棧 (Architecture & Tech Stack)
+## ⚡ Gemini 3.7 Flash 特色新 UI (New UI & AI Engine)
+
+### 1. 🧠 混合推理模式 (Hybrid Reasoning) 與思考預算控制 (Thinking Budget)
+- **極速秒答模式 (Flash Instant)**：0 Token 思考預算，用於法條速查、名詞定義、會計科目確認，達到毫秒級即時響應。
+- **深度思維鏈模式 (Deep Thinking)**：支援自訂思考預算（1,024 ~ 16,384 Tokens），AI 在生成答案前於背景完成嚴謹的法律階層檢驗（構成要件 ➔ 違法性 ➔ 罪責）或會計現值折現計算推導。
+- **💭 可折疊思維鏈卡片 (Collapsible Chain-of-Thought)**：使用者可一鍵展開 AI 內部的思考推導全過程，清晰掌握解題心法與推理邏輯。
+
+### 2. 🎛️ 雙學科專業矩陣切換 (Cross-Discipline Domain Switcher)
+- ⚖️ **司法官・律師國考 (Law Exam Hub)**：刑法、刑事訴訟法、民法、民事訴訟法、憲法、行政法、商事法。
+- 📊 **中級會計學 (Intermediate Accounting Lab)**：IFRS/EAS 準則、金融資產衡量、使用權資產租賃分錄、存貨成本流轉、減損測試與收入認列。
+- 🌐 **跨學科全方位整合模式**：針對跨考法研所、會計師、公職法制之綜合考題進行跨界診斷。
+
+### 3. 📷 Gemini 3.7 多模態視覺 OCR 工作室 (Multimodal Vision Studio)
+- 支援考題照片、手寫筆記、教材章節直接拖曳上傳（JPG / PNG / WebP 上限 8MB）。
+- 內建 90 度旋轉、高對比度增強與四角透視校正。
+- 自動辨識考題科目（法律 vs 中會）、重建數學公式與表格分錄，並優先回應學生手寫圈選的疑問與筆記痕跡。
+
+---
+
+## 🌟 核心功能模組 (Core Feature Modules)
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│                   PediaX · SiluMentor 核心功能導覽                     │
+├───────────────────┬───────────────────┬────────────────────────────────┤
+│ 💬 AI 導師 (Chat) │ 📝 全真試題庫     │ 🎯 爭點引導拆解 (Guided Drills)│
+│ • Gemini 3.7 思維 │ • 114 年國考真題  │ • 5 步驟要件階層檢驗           │
+│ • Token 成本透明度│ • 1-on-1 真題教練 │ • 正誤即時反饋與示範架構       │
+├───────────────────┼───────────────────┼────────────────────────────────┤
+│ ✍️ 二試申論批改   │ 📷 多模態 OCR     │ ⚖️ 法規與裁判檢索              │
+│ • 5 維度 Rubric   │ • 拍照上傳即時解  │ • 全國法規 + 司法院裁判庫      │
+│ • 名師擬答逐段對照│ • 會計分錄表格辨識│ • 法律辭典 + 七大法科考點      │
+├───────────────────┼───────────────────┼────────────────────────────────┤
+│ 🎧 多媒體有聲專區 │ 📅 讀書計畫與成效 │ 🛠️ 管理後台 (/admin)           │
+│ • 同步 SRT 字幕   │ • 每日任務排程    │ • 講義向量庫索引 (File Search) │
+│ • YouTube 課程整合│ • AI 學習盲點診斷 │ • 題庫爬蟲與法規匯入           │
+└───────────────────┴───────────────────┴────────────────────────────────┘
+```
+
+### 1. 🤖 AI 智慧法學與會計導師 (AI Mentor & Thinking Studio)
+- **多輪對話與脈絡延續**：支援法律爭點探討、法條競合、學說實務見解分歧與會計公報適用。
+- **精準教材證據引用**：結合參考書章節、頁碼與法條依據，杜絕 AI 幻覺。
+- **透明用量與成本監控**：即時計算每次請求消耗之 Prompt Tokens、Completion Tokens、Thought Tokens 與預估成本（USD）。
+- **一鍵筆記收藏與反饋**：支援將優秀解答一鍵加入「我的筆記本」，並提供讚/踩評分機制。
+
+### 2. 📝 全真題庫與實戰測驗中心 (Practice Lab)
+- **114 年國考選擇題庫**：收錄歷屆司律一試真題與中會精選試題。
+- **即時核對與統計**：即時答案核對、解析顯示與各考科弱點熱力圖。
+- **AI 真題教練 (1-on-1 Practice Coach)**：答錯時自動啟動一對一深入輔導，精準診斷觀念盲區。
+
+### 3. 🎯 爭點拆解式引導訓練 (Guided Issue-Spotting)
+- **5 步驟漸進引導**：
+  1. 爭點定位 (Issue Spotting)
+  2. 規範基礎 (Statutory Rules)
+  3. 事實特徵 (Key Facts)
+  4. 涵攝檢驗 (Application)
+  5. 結論推導 (Conclusion)
+- **作答軌跡持久化**：每次訓練進度自動同步存入 Cloudflare D1，支援跨裝置學習追蹤。
+
+### 4. ✍️ 二試申論題 AI 批改與名師擬答對照 (Essay Review)
+- **5 維度 Rubric 評分規準**：爭點辨識（25%）、法律規範（25%）、涵攝論證（35%）、結論與結構（15%）。
+- **逐段對比與漏答標註**：精準標記學生答題盲區、法條誤用或學說見解缺漏。
+- **高分示範重寫**：針對核心失分爭點產出教學級示範重寫架構。
+
+### 5. ⚖️ 法律與裁判智慧檢索中心 (Legal & Judicial Research)
+- **全國法規資料庫即時檢索**：支援法規名稱、條號與條文關鍵字檢索。
+- **司法院裁判書檢索與定時同步**：
+  - 串接司法院開放資料 API，依法院、案號、裁判字號檢索。
+  - 內建 Cloudflare Workers 定時排程（Cron Triggers），背景自動批次同步最新裁判書。
+- **七大法科核心考點庫**：精選刑法、刑訴、民法、民訴、憲法、行政法、商事法之高頻必考爭點。
+
+### 6. 🎧 多媒體有聲學習與影音專區 (Multimedia Studio)
+- **有聲解題播放器 (Listening Player)**：真題與重要爭點語音講解，支援 SRT 時間軸即時字幕滾動高亮。
+- **YouTube 課程整合**：支援將名師試聽課程與播放清單收錄至「我的課程」，支援倍速播放與隨堂截圖筆記。
+- **法學期刊導讀與專注音樂**：解析匯入法學雜誌文章精要，內建專注背景白噪音與 Lo-Fi 音樂。
+
+### 7. 📅 智慧讀書計畫與 AI 學習診斷 (Study Planner & Diagnostic)
+- **7 日客製化任務清單**：自訂目標考科與每日學習分鐘數，AI 自動拆解每日進度。
+- **今日與昨日接續追蹤**：掌握今日進度並回顧昨日未完成任務與錯題弱點。
+- **AI 學習成效診斷報告**：產出「強項分析」、「盲點清單」、「下一步行動」與「教材推薦」。
+
+### 8. 🛠️ 全功能管理後台 (Admin Panel - `/admin`)
+- **文件與向量庫管理**：上傳 PDF / 講義至 Cloudflare R2，自動註冊並建立語意索引。
+- **考選部試題爬蟲**：歷屆考古題自動爬取、解析與題庫入庫。
+- **法規壓縮檔批次匯入**：上傳全國法規壓縮檔 (`.zip`) 批次解壓縮入庫。
+- **系統用量監控**：即時掌握所有 AI API 請求紀錄、Token 消耗與累積費用。
+
+---
+
+## 🏗️ 系統架構 (System Architecture)
 
 ```mermaid
 graph TD
-    User["使用者 / 考生 (Browser)"]
-    Admin["管理員 (Admin Portal)"]
+    Client["💻 客戶端 (Next.js 16 App Router + React 19)"]
 
-    subgraph Frontend["前端層 (Next.js 16 + React 19)"]
-        UI_Home["首頁 (AI 教練對話 / 辭典 / 倒數)"]
-        UI_Plan["學習中心 (讀書計畫 / 實戰 Lab / 法律檢索)"]
-        UI_Admin["管理後台 (教材向量化 / 題庫 / 法規匯入)"]
-        UI_Player["多媒體層 (HLS / YouTube / 有聲字幕播放器)"]
+    subgraph EdgeRuntime ["⚡ Cloudflare Workers / Vinext 邊緣執行環境"]
+        API_Chat["/api/chat<br/>AI 導師對話 / 思維鏈"]
+        API_Ask["/api/ask<br/>教材證據問答 / 申論分析"]
+        API_OCR["/api/ocr<br/>多模態視覺辨識解題"]
+        API_Practice["/api/practice & coach<br/>真題練習與教練"]
+        API_Essay["/api/essay-grading<br/>申論 Rubric 批改"]
+        API_Guided["/api/guided-attempts<br/>爭點拆解作答紀錄"]
+        API_Search["/api/legal-search & judicial<br/>法規與裁判檢索"]
+        Cron["Cloudflare Cron Trigger<br/>裁判書自動背景同步"]
     end
 
-    subgraph EdgeRuntime["邊緣運行層 (Cloudflare Workers + Vinext)"]
-        API_Chat["/api/chat & /api/practice-coach"]
-        API_Grading["/api/essay-grading"]
-        API_Judicial["/api/judicial-search & sync"]
-        API_Resources["/api/resources & documents"]
-        Cron["Cloudflare Cron Trigger (裁判書同步)"]
+    subgraph Storage ["🗄️ 資料持久與儲存層"]
+        D1[("Cloudflare D1 (SQLite)<br/>• 22+ 張關聯式資料表<br/>• 歷屆題庫 / 學習紀錄 / 快取")]
+        R2[("Cloudflare R2 (物件儲存)<br/>• 講義教材 / 筆記截圖 / 有聲音訊")]
     end
 
-    subgraph Storage["資料與儲存層 (Cloudflare & Drizzle)"]
-        D1[("Cloudflare D1 (SQLite Database)")]
-        R2[("Cloudflare R2 (物件儲存: 講義 / 音訊 / 截圖)")]
+    subgraph AIServices ["🤖 AI 智能服務層"]
+        Gemini["Google Gemini 3.7 Flash<br/>• 思考推導鏈 (Chain-of-Thought)<br/>• 多模態視覺 OCR / 申論評閱"]
+        OpenAI["OpenAI API (備用模型 & File Search)"]
     end
 
-    subgraph AI_Services["AI 服務層 (OpenAI API)"]
-        GPT["GPT-4o / GPT-5.6-Luna (對話 / 批改 / 診斷)"]
-        VectorStore["OpenAI Vector Store (File Search RAG)"]
-    end
-
-    User --> UI_Home & UI_Plan
-    Admin --> UI_Admin
-    UI_Home & UI_Plan & UI_Admin --> EdgeRuntime
-    EdgeRuntime --> D1 & R2
-    EdgeRuntime --> AI_Services
-    Cron --> API_Judicial
+    Client --> EdgeRuntime
+    EdgeRuntime --> D1
+    EdgeRuntime --> R2
+    EdgeRuntime --> AIServices
+    Cron --> API_Search
 ```
-
-| 領域 | 技術選型 | 說明 |
-| :--- | :--- | :--- |
-| **前端框架** | **Next.js 16 (App Router) + React 19** | 最新 React Server Components (RSC) 架構 |
-| **樣式庫** | **Tailwind CSS v4 + PostCSS** | 極速樣式編譯與現代響應式設計 |
-| **建置與邊緣框架** | **Vinext + Vite 8** | Cloudflare 官方 Vite + Next.js Edge 運行環境 |
-| **邊緣伺服器** | **Cloudflare Workers** | 全球邊緣低延遲運算，支援 Node.js 兼容層 |
-| **資料庫** | **Cloudflare D1 (SQLite) + Drizzle ORM** | 邊緣原生關聯式資料庫與 Type-safe ORM |
-| **物件儲存** | **Cloudflare R2** | 存放講義文件、筆記截圖、語音解題音訊與封面 |
-| **AI 模型整合** | **OpenAI API (GPT & File Search)** | 對話輔導、申論批改、成效分析與向量語意檢索 |
-| **多媒體與解析** | **hls.js, fflate, fast-xml-parser** | 影音播放、ZIP 解壓縮、法規 XML 解析 |
 
 ---
 
-## 📁 專案目錄結構 (Project Structure)
+## 📁 專案目錄結構 (Directory Structure)
 
 ```text
-silu-mentor/
+PediaX-silumentor-C1/
 ├── app/                           # Next.js App Router 頁面與 API 路由
-│   ├── page.tsx                   # 系統首頁 (AI 導師對話、指令側欄、速查卡片)
-│   ├── layout.tsx                 # 全域版面配置與字體設定
-│   ├── globals.css                # Tailwind CSS 4 全域樣式
-│   ├── chatgpt-auth.ts            # ChatGPT / SIWC 認證整合工具
-│   ├── course-video-player.tsx    # YouTube 影音播放器元件
-│   ├── listening-player.tsx       # 有聲解題與字幕同步播放器元件
+│   ├── page.tsx                   # Gemini 3.7 Flash 特色新 UI 首頁 (8 大核心模組)
+│   ├── layout.tsx                 # 全域版面配置與 Geist 字體
+│   ├── globals.css                # Tailwind CSS v4 + Aurora 漸層 + Glassmorphism 樣式
+│   ├── course-video-player.tsx    # YouTube 影音課程播放器元件
+│   ├── listening-player.tsx       # 有聲解題與同步字幕播放器元件
+│   ├── chatgpt-auth.ts            # 認證與身分工具
+│   ├── data/                      # 結構化題庫資料
+│   │   ├── first-exam-114.json    # 114 年律師司法官第一試歷屆真題庫
+│   │   └── second-exam-sources.json # 二試申論題資料來源
 │   ├── admin/
-│   │   └── page.tsx               # 後台管理介面 (教材、題庫、法規、用量)
+│   │   └── page.tsx               # 全功能後台管理介面
 │   ├── plan/
-│   │   ├── page.tsx               # 讀書計畫、學習紀錄、筆記本、課程專區
-│   │   ├── practice-lab.tsx       # 實戰測驗、申論批改、AI 真題教練
-│   │   ├── legal-research-tabs.tsx# 法律檢索中心分頁切換
-│   │   ├── legal-search.tsx       # 全國法規與條文檢索元件
+│   │   ├── page.tsx               # 讀書計畫與學習中心
+│   │   ├── practice-lab.tsx       # 實戰測驗與真題教練
+│   │   ├── legal-research-tabs.tsx# 法規裁判分頁切換
+│   │   ├── legal-search.tsx       # 全國法規條文檢索元件
 │   │   └── judicial-search.tsx    # 司法院裁判書檢索元件
-│   └── api/                       # 後端 API 端點
-│       ├── chat/                  # AI 對話、歷史紀錄、滿意度反饋
-│       ├── practice/              # 真題練習、AI 真題教練
-│       ├── essay-grading/         # 二試申論題 AI 批改評分
-│       ├── dashboard/             # 學習儀表板與進度數據
+│   └── api/                       # 後端 API 端點 (35+ 端點)
+│       ├── chat/                  # AI 導師對話、歷史紀錄與滿意度反饋
+│       ├── ask/                   # 教材證據錨定問答與快取
+│       ├── ocr/                   # Gemini 3.7 多模態視覺 OCR 拍照解題
+│       ├── guided-attempts/       # 爭點引導訓練作答持久化
+│       ├── practice/              # 真題練習與正誤核對
+│       ├── practice-coach/        # 1-on-1 AI 真題弱點輔導
+│       ├── essay-grading/         # 二試申論題 AI Rubric 批改
+│       ├── statutes/              # 法規白名單驗證
+│       ├── legal-search/          # 全國法規條文檢索
+│       ├── legal-documents/       # 法規文件結構化數據
+│       ├── legal-dictionary/      # 法律辭典詞條查詢
+│       ├── judicial-search/       # 裁判書查詢
+│       ├── judicial-sync/         # 裁判書定時背景同步
 │       ├── study-plan/            # 讀書計畫與任務排程
+│       ├── dashboard/             # 學習數據與進度儀表板
 │       ├── learning-records/      # 每日學習反思紀錄
 │       ├── learning-analysis/     # AI 學習成效診斷分析
-│       ├── notes/                 # 筆記與圖片附件管理
-│       ├── my-courses/            # 我的影音課程清單
-│       ├── legal-documents/       # 法規資料庫檢索
-│       ├── legal-dictionary/      # 法律辭典查詢
-│       ├── judicial-search/       # 裁判書查詢
-│       ├── judicial-sync/         # 司法院裁判書定時同步
-│       ├── exam-questions/        # 真題題庫管理
-│       ├── exam-sources/          # 試題來源爬蟲與解析
-│       ├── resources/             # 學習資源、章節、雜誌匯入
+│       ├── notes/                 # 筆記本與附件截圖
 │       ├── listening/             # 有聲解題音訊與字幕
+│       ├── my-courses/            # 我的影音課程
+│       ├── course-playlist/       # YouTube 播放清單解析
+│       ├── resources/             # 學習資源、章節與雜誌匯入
 │       ├── documents/             # R2 文件上傳與向量索引
 │       └── usage/                 # Token 用量與花費統計
 ├── db/
-│   ├── index.ts                   # Drizzle D1 Client 初始化
-│   └── schema.ts                  # 全站資料表 Schema 定義 (20+ 張資料表)
+│   ├── index.ts                   # Drizzle ORM / Cloudflare D1 Client 初始化
+│   └── schema.ts                  # 全站 22+ 張資料表 Schema 定義
 ├── lib/
-│   ├── openai.ts                  # OpenAI API 串接與指數退避重試邏輯
+│   ├── gemini.ts                  # Google Gemini 3.7 Flash 核心客戶端與思考鏈計算
+│   ├── ai.ts                      # 統一 AI 分發調度介面
+│   ├── openai.ts                  # OpenAI 備用客戶端與指數退避重試
 │   ├── legal-parser.ts            # 全國法規資料庫 XML 解析器
-│   ├── constitutional-parser.ts   # 憲法裁判與釋字解析器
+│   ├── constitutional-parser.ts   # 憲法裁判與大法官釋字解析器
 │   ├── core-exam-points.ts        # 七大法科核心考點庫
-│   ├── srt.ts                     # SRT 字幕解析與時間軸處理
 │   ├── magazine.ts                # 法學雜誌結構化萃取工具
+│   ├── srt.ts                     # SRT 字幕時間軸解析器
 │   ├── taipei-time.ts             # 台北時區 (UTC+8) 時間計算
-│   └── youtube-playlist.ts        # YouTube 清單解析與元資料萃取
-├── scripts/                       # 建置與環境驗證腳本
-│   ├── build-verified.sh          # 嚴格驗證建置腳本
-│   ├── install-ci.sh              # CI 依賴安裝腳本
-│   ├── sites-env.sh               # 隔離環境執行腳本
-│   └── validate-artifact.sh       # Artifact 產物驗證腳本
+│   └── youtube-playlist.ts        # YouTube 清單解析工具
+├── source-books/                  # 刑法與中級會計學實體教材數據 (.jsonl)
+├── public/
+│   ├── books/                     # 教材封面與圖檔資源
+│   └── hero-ai-brain-background.png # 品牌背景圖像
 ├── worker/
 │   └── index.ts                   # Cloudflare Worker 入口與 Cron 觸發排程
 ├── .openai/
 │   └── hosting.json               # D1 與 R2 Cloudflare 綁定宣告
 ├── drizzle.config.ts              # Drizzle Kit 設定檔
-├── vite.config.ts                 # Vite + Vinext + Cloudflare 整合設定
+├── vite.config.ts                 # Vite + Vinext + Cloudflare 邊緣開發設定
 ├── package.json                   # 專案依賴與腳本定義
 └── tsconfig.json                  # TypeScript 編譯設定
 ```
 
 ---
 
-## 🗄️ 資料庫結構概覽 (Database Schema)
+## 🗄️ 資料庫架構 (Database Schema)
 
-資料庫使用 **Cloudflare D1 (SQLite)** 並透過 **Drizzle ORM** 進行型別安全管理，涵蓋以下核心模組：
+資料庫採用 **Cloudflare D1 (Serverless SQLite)** 並透過 **Drizzle ORM** 管理：
 
-| 模組 | 資料表名稱 | 用途說明 |
+| 模組分類 | 資料表名稱 | 用途說明 |
 | :--- | :--- | :--- |
-| **文件與索引** | `documents` | 儲存 R2 講義檔案資訊、OpenAI File ID 與向量索引狀態 |
-| **AI 對話** | `chat_sessions`, `chat_messages` | 對話對話階段、歷史訊息、引用出處與 Token 成本紀錄 |
-| **學習計畫** | `study_plans`, `study_tasks` | 個人讀書計畫與每日指定學習任務 |
-| **學習紀錄** | `study_records`, `student_memos` | 每日學習反思、答題狀況、弱點標記與備忘錄 |
-| **成效診斷** | `learning_analyses` | AI 診斷產出的強項、盲點、行動策略與推薦內容 |
-| **真題題庫** | `exam_questions`, `exam_attempts` | 歷屆選擇題/申論題、題幹、標準答案、評分 Rubric 與作答紀錄 |
-| **真題教練** | `exam_coach_messages` | 錯題後 AI 真題教練的一對一對話脈絡 |
-| **試題爬蟲** | `exam_sources`, `exam_source_items` | 歷屆試題網站來源、下載進度與試卷解析狀態 |
-| **法規資料** | `legal_documents`, `legal_articles`, `legal_data_sources` | 全國法規、條文內容與法規庫壓縮包匯入進度 |
-| **裁判資料** | `judicial_cases` | 司法院裁判書案號、主文、裁判日期與全文檢索資料 |
-| **學習資源** | `learning_resources`, `resource_segments`, `course_collections`, `my_courses` | 書籍、課程、章節、YouTube 收藏與學習清單 |
-| **有聲解題** | `listening_solutions`, `listening_audio_segments`, `listening_subtitle_cues` | 有聲解析腳本、音訊分段儲存 Key 與 SRT 字幕時間戳記 |
-| **筆記系統** | `saved_notes`, `note_attachments` | 學生筆記、標籤與課程截圖附件 |
-| **系統監控** | `usage_logs`, `app_settings`, `message_feedback` | OpenAI Token 消耗統計、全站參數、訊息回饋 |
+| **文件與索引** | `documents` | 儲存 R2 講義檔案、檔案大小與向量索引狀態 |
+| **系統與用量** | `app_settings`, `usage_logs` | 系統全域設定、每次 AI 請求之 Token 消耗與花費 |
+| **AI 對話與快取** | `chat_sessions`, `chat_messages`, `ai_explanation_cache`, `message_feedback` | 對話歷程、Gemini 3.7 思維紀錄、解析快取、使用者反饋 |
+| **學習計畫與診斷** | `study_plans`, `study_tasks`, `study_records`, `learning_analyses`, `studentMemos` | 7 日讀書計畫、每日學習任務、成效反思、AI 診斷報告 |
+| **筆記與附件** | `saved_notes`, `note_attachments` | 數位筆記、標籤分類、課程影片時間戳記截圖 |
+| **題庫與測驗** | `exam_questions`, `exam_attempts`, `exam_coach_messages`, `guided_issue_attempts` | 歷屆真題庫、作答紀錄、1-on-1 真題教練對話、爭點拆解作答 |
+| **試題來源爬蟲** | `exam_sources`, `exam_source_items` | 考選部試題來源管理與自動爬取解析紀錄 |
+| **多媒體與課程** | `learning_resources`, `resource_segments`, `my_courses`, `course_collections`, `course_collection_items` | 課程資源、章節標籤、YouTube 課程收藏清單 |
+| **有聲解題與字幕** | `listening_solutions`, `listening_audio_segments`, `listening_subtitle_cues` | 有聲音訊檔案、講解講稿、SRT 字幕時間軸標記 |
+| **法規與裁判庫** | `legal_data_sources`, `legal_documents`, `legal_articles`, `judicial_cases` | 全國法規目錄、法規條文全文、司法院判決書庫 |
 
 ---
 
-## 🚀 快速開始 (Quick Start)
+## 🚀 快速上手 (Quick Start)
 
 ### 1. 環境需求
-- **Node.js**: `>= 22.13.0` (推薦 Node.js 24)
-- **Linux / macOS / WSL**
-- **Git**
+- **Node.js**: `>=22.13.0`
+- **npm**: `>=10.0.0`
+- **作業系統**: Linux / macOS / WSL
 
-### 2. 複製專案與安裝依賴
-
+### 2. 安裝依賴套件
 ```bash
-# 複製專案
-git clone https://github.com/b827262-cell/silu-mentor-A1.git
-cd silu-mentor-A1
-
-# 安裝相依套件
-npm install
+npm run install:ci
 ```
 
-### 3. 一鍵啟動服務 (推薦)
-
-專案已內建全自動一鍵啟動腳本 `start.sh`，會自動檢查 Node.js 版本、自動產生 `.env.local` 範本、安裝依賴套件並啟動服務：
-
+### 3. 設定環境變數
+複製 `.env.example` 為 `.env` 並填入 API 金鑰：
 ```bash
-# 開發模式一鍵啟動 (預設: http://localhost:5173)
-./start.sh
-
-# 正式模式一鍵啟動 (建置並運行: http://localhost:3000)
-./start.sh prod
+cp .env.example .env
+```
+填入你的 `GEMINI_API_KEY`（或 `OPENAI_API_KEY`）：
+```env
+GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxx
+GEMINI_MODEL=gemini-3.7-flash
 ```
 
----
-
-### 4. 手動啟動步驟 (選用)
-
-若您偏好手動執行：
-
-1. **設定環境變數**：在根目錄建立 `.env.local`
-   ```env
-   # OpenAI API 金鑰 (用於 AI 導師、申論批改、學習分析)
-   OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxxxxx
-
-   # 預設 AI 模型
-   OPENAI_MODEL=gpt-4o
-
-   # (選填) 司法院裁判書開放 API 帳號密碼
-   JUDICIAL_API_USER=
-   JUDICIAL_API_PASSWORD=
-   ```
-
-2. **啟動本機開發伺服器**：
-   ```bash
-   npm run dev
-   ```
-
-開啟瀏覽器造訪 [http://localhost:5173](http://localhost:5173) 即可開始使用！
-
----
-
-## 📜 常用指令 (NPM Scripts)
-
-| 指令 | 說明 |
-| :--- | :--- |
-| `npm run dev` | 啟動本機 Vite + Vinext 開發環境（模擬 Cloudflare D1/R2） |
-| `npm run build` | 執行嚴格驗證建置並產出 Cloudflare Worker 部署產物 |
-| `npm run start` | 啟動建置後的正式伺服器 |
-| `npm test` | 執行專案自動化測試與 Preview 驗證 |
-| `npm run lint` | 執行 ESLint 程式碼檢查 |
-| `npm run db:generate` | 根據 `db/schema.ts` 產生 Drizzle 資料庫遷移檔 |
-| `npm run validate:artifact`| 驗證建置產物之 ESM export 與 hosting manifest |
-
----
-
-## ☁️ 部署指南 (Deployment)
-
-本專案原生支援部署至 **Cloudflare Workers**：
-
-### 透過 GitHub Actions 自動部署
-專案已內建 `.github/workflows/cloudflare-dev-entry.yml`，在 GitHub 倉庫設定 Secrets 後即可進行一鍵部署：
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-
-### 手動透過 Wrangler 部署
+### 4. 啟動本機開發伺服器
 ```bash
-# 1. 建置 Worker 產物
+npm run dev
+```
+開發伺服器將在 `http://localhost:3000` 或 `http://localhost:5173` 啟動，自動模擬 Cloudflare D1 與 Workers 邊緣環境。
+
+### 5. 專案建置與驗證測試
+```bash
+# 建置生產產物
 npm run build
 
-# 2. 部署至 Cloudflare Workers
-npx wrangler deploy --config ./dist/server/wrangler.json
+# 執行自動化 Smoke Test
+npm test
+
+# 執行 ESLint 程式碼檢查
+npm run lint
 ```
 
 ---
 
-## 📊 專案進度與完成度清單 (Project Status)
+## ⚙️ 環境變數設定清單 (Environment Variables)
 
-- [x] **全端框架搭建**：Next.js 16 + React 19 + Vinext + Cloudflare Workers 環境配置完成。
-- [x] **資料庫架構**：20+ 張 D1 資料表設計與 Drizzle ORM 關聯對齊。
-- [x] **AI 導師對話模組**：支援多輪對話、教材引用、圖片裁切辨識、Token 成本監控與反饋機制。
-- [x] **讀書計畫與任務系統**：排程產生、任務勾選、學習紀錄反思、昨日進度接續。
-- [x] **AI 學習成效診斷**：自動彙整學習紀錄分析強弱項並產出專屬補強建議。
-- [x] **實戰真題中心**：選擇題作答、AI 真題教練錯題輔導、申論題多維度 Rubric 評分。
-- [x] **法學檢索系統**：全國法規 XML 匯入與階層檢索、司法院裁判書搜尋與定時同步、七大法科考點速查。
-- [x] **多媒體有聲學習**：歷屆試題語音解析播放器、即時 SRT 字幕同步、YouTube 影音課程收藏與倍速播放。
-- [x] **管理後台維護**：講義向量化管理、歷屆試題來源爬蟲、法規庫匯入、影音管理與系統用量監控。
-- [x] **CI/CD 自動化流程**：GitHub Actions 自動化測試、產物驗證與 Cloudflare 部署流程。
-
----
-
-## 🗺️ 未來展望與規劃 (Roadmap)
-
-1. **更豐富的題庫來源擴充**：整合近十年司法官、律師、司法三等、高考法制等各類科歷屆試題。
-2. **社群與讀書會協作功能**：支援考生之間共享解題筆記、互相評閱申論題。
-3. **個人化複習曲線 (Spaced Repetition)**：結合艾賓浩斯遺忘曲線，動態提醒錯題與高頻考點複習。
-4. **離線模式與 PWA 支援**：支援離線查閱常用法條與已下載的有聲解題音訊。
+| 變數名稱 | 必要性 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `GEMINI_API_KEY` | **推薦必要** | - | Google Gemini 3.7 Flash API 金鑰 (支援思考推導與多模態 OCR) |
+| `GEMINI_MODEL` | 選用 | `gemini-3.7-flash` | Gemini 模型名稱 (可選 `gemini-3.7-flash`, `gemini-2.5-flash`) |
+| `OPENAI_API_KEY` | 選用 | - | OpenAI API 金鑰 (作為備用模型或 File Search 向量庫使用) |
+| `OPENAI_MODEL` | 選用 | `gpt-5-mini` | OpenAI 模型名稱 |
+| `JUDICIAL_API_USER` | 選用 | - | 司法院裁判書開放資料帳號 (定時同步判決書用) |
+| `JUDICIAL_API_PASSWORD` | 選用 | - | 司法院裁判書開放資料密碼 |
+| `DB` | 系統綁定 | `DB` | Cloudflare D1 Database Binding 名稱 |
+| `BUCKET` | 系統綁定 | `BUCKET` | Cloudflare R2 Bucket Binding 名稱 |
 
 ---
 
-## 📄 開源授權 (License)
+## 🌐 Git 倉庫與版本控制 (Git Repository)
 
-本專案基於私有/開源協定維護，僅供法學學習與備考研究使用。
+- **整合主倉庫 (Main Repository)**: [https://github.com/b827262-cell/PediaX-silumentor-C1.git](https://github.com/b827262-cell/PediaX-silumentor-C1.git)
+- **分支 (Branch)**: `main`
+
+### 推送至遠端倉庫指引
+```bash
+git init
+git remote add origin https://github.com/b827262-cell/PediaX-silumentor-C1.git
+git add .
+git commit -m "feat: complete integration of iBrainPediaX & silu-mentor with Gemini 3.7 Flash UI"
+git branch -M main
+git push -u origin main
+```
+
+---
+
+## 📄 授權條款 (License)
+
+本專案採用私有授權 (Private License)，保留所有權利。未經授權禁止商業散布或未經許可之轉載。

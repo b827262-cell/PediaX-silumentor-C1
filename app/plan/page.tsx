@@ -1590,12 +1590,13 @@ export default function StudyPlanPage() {
       positionSeconds: number;
     }>,
   ) {
+    const currentProgress = resourceProgress[String(resourceId)] || {};
     const updated = {
-      page: 1,
-      segmentId: null,
-      positionSeconds: 0,
+      page: currentProgress.page ?? 1,
+      segmentId: currentProgress.segmentId ?? null,
+      positionSeconds: currentProgress.positionSeconds ?? 0,
       updatedAt: new Date().toISOString(),
-      ...resourceProgress[String(resourceId)],
+      ...currentProgress,
       ...next,
     };
     const nextState = { ...resourceProgress, [String(resourceId)]: updated };
@@ -1928,7 +1929,7 @@ export default function StudyPlanPage() {
     if (!question || !selectedMagazine || magazineAiLoading) return;
     const nextMessages: TutorMessage[] = [
       ...magazineMessages,
-      { role: "student", text: question },
+      { role: "student" as const, text: question },
     ].slice(-12);
     setMagazineMessages(nextMessages);
     setMagazineInput("");
@@ -2174,7 +2175,7 @@ export default function StudyPlanPage() {
       const result = (await response.json()) as { reply?: string; error?: string; sessionId?: number };
       if (!response.ok) throw new Error(result.error ?? "AI 暫時無法回應");
       setMyCourseSessionId(result.sessionId ?? myCourseSessionId);
-      setMyCourseChatMessages((current) => [...current, { role: "mentor", text: result.reply ?? "AI 尚未產生回答，請換一種問法再試一次。" }].slice(-12));
+      setMyCourseChatMessages((current) => [...current, { role: "mentor" as const, text: result.reply ?? "AI 尚未產生回答，請換一種問法再試一次。" }].slice(-12));
       setMyCourseAiReply(result.reply ?? "AI 尚未產生回答，請換一種問法再試一次。");
       setMyCourseAiInput("");
     } catch (error) {
@@ -2317,7 +2318,7 @@ export default function StudyPlanPage() {
       const result = (await response.json()) as { reply?: string; error?: string; sessionId?: number };
       if (!response.ok) throw new Error(result.error ?? "AI 暫時無法回應");
       setPublicCourseSessionId(result.sessionId ?? publicCourseSessionId);
-      setPublicCourseChatMessages((current) => [...current, { role: "mentor", text: result.reply ?? "AI 尚未產生回答，請換一種問法再試一次。" }].slice(-12));
+      setPublicCourseChatMessages((current) => [...current, { role: "mentor" as const, text: result.reply ?? "AI 尚未產生回答，請換一種問法再試一次。" }].slice(-12));
       setPublicCourseAiReply(result.reply ?? "AI 尚未產生回答，請換一種問法再試一次。");
       setPublicCourseAiInput("");
     } catch (error) {
