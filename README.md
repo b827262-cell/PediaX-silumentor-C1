@@ -231,28 +231,41 @@ cd silu-mentor-A1
 npm install
 ```
 
-### 3. 設定環境變數
+### 3. 一鍵啟動服務 (推薦)
 
-在專案根目錄建立 `.env.local` 檔案並填入相應的金鑰：
-
-```env
-# OpenAI API 金鑰 (用於 AI 導師、申論批改、學習分析)
-OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxxxxx
-
-# 預設 AI 模型 (預設: gpt-5.6-luna 或 gpt-4o)
-OPENAI_MODEL=gpt-4o
-
-# (選填) 司法院裁判書開放 API 帳號與密碼
-JUDICIAL_API_USER=your_username
-JUDICIAL_API_PASSWORD=your_password
-```
-
-### 4. 本機開發伺服器
+專案已內建全自動一鍵啟動腳本 `start.sh`，會自動檢查 Node.js 版本、自動產生 `.env.local` 範本、安裝依賴套件並啟動服務：
 
 ```bash
-# 啟動本機開發伺服器 (支援 Cloudflare D1 & R2 本機模擬)
-npm run dev
+# 開發模式一鍵啟動 (預設: http://localhost:5173)
+./start.sh
+
+# 正式模式一鍵啟動 (建置並運行: http://localhost:3000)
+./start.sh prod
 ```
+
+---
+
+### 4. 手動啟動步驟 (選用)
+
+若您偏好手動執行：
+
+1. **設定環境變數**：在根目錄建立 `.env.local`
+   ```env
+   # OpenAI API 金鑰 (用於 AI 導師、申論批改、學習分析)
+   OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxxxxx
+
+   # 預設 AI 模型
+   OPENAI_MODEL=gpt-4o
+
+   # (選填) 司法院裁判書開放 API 帳號密碼
+   JUDICIAL_API_USER=
+   JUDICIAL_API_PASSWORD=
+   ```
+
+2. **啟動本機開發伺服器**：
+   ```bash
+   npm run dev
+   ```
 
 開啟瀏覽器造訪 [http://localhost:5173](http://localhost:5173) 即可開始使用！
 
